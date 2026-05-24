@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CardioShield AI | Heart Disease Diagnostic System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&family=Space+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #0a0f1d;
+            --bg-card: rgba(16, 24, 48, 0.7);
+            --border-color: rgba(0, 242, 254, 0.15);
+            --border-hover: rgba(0, 242, 254, 0.4);
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --accent-red: #ff4b2b;
+            --accent-green: #00e676;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --card-glow: rgba(0, 242, 254, 0.03);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(79, 172, 254, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(0, 242, 254, 0.05) 0px, transparent 50%);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Medical Pulse Header Animation */
+        .pulse-header {
+            width: 100%;
+            padding: 24px 40px;
+            background: rgba(10, 15, 29, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            position: relative;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--accent-cyan);
+            filter: drop-shadow(0 0 8px var(--accent-cyan));
+            animation: pulse-heart 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse-heart {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.15); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.15); }
+            70% { transform: scale(1); }
+        }
+
+        .logo-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.5px;
+        }
+
+        .medical-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            background: rgba(0, 242, 254, 0.1);
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 24px;
+            width: 100%;
+            flex-grow: 1;
+        }
+
+        /* Title Dashboard banner */
+        .dashboard-banner {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-banner h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .dashboard-banner p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Glassmorphic Form Card Layout */
+        .diagnostic-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), inset 0 0 20px var(--card-glow);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+        }
+
+        .diagnostic-card:hover {
+            border-color: var(--border-hover);
+            box-shadow: 0 24px 48px rgba(0, 242, 254, 0.05), 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px dashed rgba(0, 242, 254, 0.15);
+            padding-bottom: 8px;
+        }
+
+        .form-section-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 18px;
+            background: var(--accent-cyan);
+            border-radius: 2px;
+        }
+
+        /* Beautiful Responsive Grid system */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .col-3 { grid-column: span 3; }
+        .col-4 { grid-column: span 4; }
+        .col-6 { grid-column: span 6; }
+        .col-12 { grid-column: span 12; }
+
+        @media (max-width: 900px) {
+            .col-3, .col-4, .col-6 { grid-column: span 6; }
+        }
+
+        @media (max-width: 600px) {
+            .col-3, .col-4, .col-6, .col-12 { grid-column: span 12; }
+            .diagnostic-card { padding: 24px; }
+        }
+
+        /* Visual Inputs & Selection styling */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-main);
+            letter-spacing: 0.2px;
+        }
+
+        .input-group input, 
+        .input-group select {
+            background: rgba(10, 15, 29, 0.6);
+            border: 1px solid rgba(0, 242, 254, 0.15);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .input-group input:hover, 
+        .input-group select:hover {
+            border-color: rgba(0, 242, 254, 0.3);
+        }
+
+        .input-group input:focus, 
+        .input-group select:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 12px rgba(0, 242, 254, 0.2);
+            background: rgba(10, 15, 29, 0.9);
+        }
+
+        .input-group select option {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+        }
+
+        /* Action Diagnostic Button */
+        .btn-submit-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 32px;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            color: #050814;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(0, 242, 254, 0.25);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(0, 242, 254, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        /* Gorgeous Glowing Diagnostic Status Card */
+        .result-wrapper {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .result-container {
+            width: 100%;
+            max-width: 650px;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            border: 1px solid;
+            backdrop-filter: blur(10px);
+            animation: slideUp 0.5s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .result-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        /* Dynamic classes based on predictions */
+        .result-clear {
+            background: rgba(0, 230, 118, 0.05);
+            border-color: rgba(0, 230, 118, 0.2);
+            box-shadow: 0 12px 32px rgba(0, 230, 118, 0.1);
+        }
+
+        .result-clear::before {
+            background: var(--accent-green);
+        }
+
+        .result-clear .status-tag {
+            color: var(--accent-green);
+            background: rgba(0, 230, 118, 0.1);
+        }
+
+        .result-warning {
+            background: rgba(255, 75, 43, 0.05);
+            border-color: rgba(255, 75, 43, 0.2);
+            box-shadow: 0 12px 32px rgba(255, 75, 43, 0.1);
+        }
+
+        .result-warning::before {
+            background: var(--accent-red);
+        }
+
+        .result-warning .status-tag {
+            color: var(--accent-red);
+            background: rgba(255, 75, 43, 0.1);
+        }
+
+        .status-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .status-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .status-message {
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        /* SVG Heart EKG graphic */
+        .ekg-line {
+            stroke: var(--accent-cyan);
+            stroke-width: 2;
+            fill: none;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw-ekg 4s linear infinite;
+            opacity: 0.3;
+            margin: 20px auto 0;
+            display: block;
+        }
+
+        @keyframes draw-ekg {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* Info icon tooltip styling helper */
+        .pulse-circle {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-cyan);
+            box-shadow: 0 0 8px var(--accent-cyan);
+            animation: ekg-pulse 1.5s infinite;
+        }
+
+        @keyframes ekg-pulse {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pulse Header / Navigation Bar -->
+    <header class="pulse-header">
+        <div class="logo-area">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+            <span class="logo-title">CardioShield AI</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <div class="pulse-circle"></div>
+            <span class="medical-tag">Diagnostics Engine v1.0</span>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Welcome Banner -->
+        <section class="dashboard-banner">
+            <h1>Heart Disease Predictive Analysis</h1>
+            <p>Utilize our advanced machine learning diagnostics matrix to classify cardiovascular disease risk based on clinical biomarkers.</p>
+        </section>
+
+        <!-- Predictive Diagnostic Form Panel -->
+        <section class="diagnostic-card">
+            
+            <form action="{{ url_for('predict') }}" method="POST" id="predictionForm"
+                  data-age="{{ request.form.get('age', '') }}"
+                  data-sex="{{ request.form.get('sex', '') }}"
+                  data-cp="{{ request.form.get('cp', '') }}"
+                  data-trestbps="{{ request.form.get('trestbps', '') }}"
+                  data-chol="{{ request.form.get('chol', '') }}"
+                  data-fbs="{{ request.form.get('fbs', '') }}"
+                  data-restecg="{{ request.form.get('restecg', '') }}"
+                  data-thalach="{{ request.form.get('thalach', '') }}"
+                  data-exang="{{ request.form.get('exang', '') }}"
+                  data-oldpeak="{{ request.form.get('oldpeak', '') }}"
+                  data-slope="{{ request.form.get('slope', '') }}"
+                  data-ca="{{ request.form.get('ca', '') }}"
+                  data-thal="{{ request.form.get('thal', '') }}">
+                
+                <!-- Patient Demographics Section -->
+                <div class="form-section-title">Patient Demographics</div>
+                
+                <div class="form-grid">
+                    <div class="input-group col-6">
+                        <label for="age">Patient Age (Years)</label>
+                        <input type="number" id="age" name="age" placeholder="e.g. 45" required min="1" max="120">
+                    </div>
+                    
+                    <div class="input-group col-6">
+                        <label for="sex">Patient Biological Sex</label>
+                        <select id="sex" name="sex" required>
+                            <option disabled selected value=""> -- Select Sex -- </option>
+                            <option value="1">Male</option>
+                            <option value="0">Female</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Clinical Biomarkers Section -->
+                <div class="form-section-title">Clinical Biomarkers</div>
+                
+                <div class="form-grid">
+                    <div class="input-group col-4">
+                        <label for="cp">Chest Pain Type</label>
+                        <select id="cp" name="cp" required>
+                            <option disabled selected value=""> -- Select Chest Pain -- </option>
+                            <option value="0">Typical Angina</option>
+                            <option value="1">Atypical Angina</option>
+                            <option value="2">Non-anginal Pain</option>
+                            <option value="3">Asymptomatic</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group col-4">
+                        <label for="trestbps">Resting Blood Pressure (mm Hg)</label>
+                        <input type="number" id="trestbps" name="trestbps" placeholder="e.g. 120" required min="50" max="250">
+                    </div>
+
+                    <div class="input-group col-4">
+                        <label for="chol">Serum Cholesterol (mg/dl)</label>
+                        <input type="number" id="chol" name="chol" placeholder="e.g. 200" required min="80" max="600">
+                    </div>
+
+                    <div class="input-group col-4">
+                        <label for="fbs">Fasting Blood Sugar > 120 mg/dl</label>
+                        <select id="fbs" name="fbs" required>
+                            <option disabled selected value=""> -- Select Option -- </option>
+                            <option value="0">False (Normal)</option>
+                            <option value="1">True (Elevated)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group col-4">
+                        <label for="restecg">Resting ECG Results</label>
+                        <select id="restecg" name="restecg" required>
+                            <option disabled selected value=""> -- Select ECG Status -- </option>
+                            <option value="0">Normal</option>
+                            <option value="1">ST-T Wave Abnormality</option>
+                            <option value="2">Left Ventricular Hypertrophy</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group col-4">
+                        <label for="thalach">Max Heart Rate Achieved (bpm)</label>
+                        <input type="number" id="thalach" name="thalach" placeholder="e.g. 150" required min="60" max="220">
+                    </div>
+
+                    <div class="input-group col-6">
+                        <label for="exang">ST Depression Induced by Exercise</label>
+                        <input type="number" step="any" id="exang" name="exang" placeholder="e.g. 1.5" required min="0" max="10">
+                    </div>
+
+                    <div class="input-group col-6">
+                        <label for="oldpeak">Exercise Induced Angina</label>
+                        <select id="oldpeak" name="oldpeak" required>
+                            <option disabled selected value=""> -- Select Option -- </option>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Cardiac Stress & Anatomy Section -->
+                <div class="form-section-title">Anatomy & Exercise Stress</div>
+                
+                <div class="form-grid">
+                    <div class="input-group col-4">
+                        <label for="slope">Slope of Peak Exercise ST Segment</label>
+                        <select id="slope" name="slope" required>
+                            <option disabled selected value=""> -- Select Slope -- </option>
+                            <option value="0">Upsloping</option>
+                            <option value="1">Flat</option>
+                            <option value="2">Downsloping</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group col-4">
+                        <label for="ca">Vessels Colored by Fluoroscopy (0-3)</label>
+                        <select id="ca" name="ca" required>
+                            <option disabled selected value=""> -- Select Number -- </option>
+                            <option value="0">0 (Normal)</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group col-4">
+                        <label for="thal">Thalassemia Type</label>
+                        <select id="thal" name="thal" required>
+                            <option disabled selected value=""> -- Select Type -- </option>
+                            <option value="3">Normal</option>
+                            <option value="6">Fixed Defect</option>
+                            <option value="7">Reversible Defect</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Diagnostic Trigger -->
+                <div class="btn-submit-container">
+                    <button type="submit" class="btn-submit">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-activity">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        </svg>
+                        Evaluate Cardiovascular Risk
+                    </button>
+                </div>
+            </form>
+
+            <!-- Gorgeous Glowing Diagnostic Status Card -->
+            {% if result %}
+            <div class="result-wrapper">
+                {% if "not likely" in result.lower() %}
+                <div class="result-container result-clear">
+                    <div class="status-header">
+                        <span class="status-tag">Status: Clear</span>
+                    </div>
+                    <div class="status-message">{{ result }}</div>
+                </div>
+                {% else %}
+                <div class="result-container result-warning">
+                    <div class="status-header">
+                        <span class="status-tag">Status: Elevated Risk</span>
+                    </div>
+                    <div class="status-message">{{ result }}</div>
+                </div>
+                {% endif %}
+
+                <!-- EKG heart rhythm pulse line illustration -->
+                <svg width="400" height="60" viewBox="0 0 400 60" class="ekg-line">
+                    <path d="M 0 30 L 100 30 L 110 15 L 120 45 L 130 30 L 220 30 L 230 10 L 245 50 L 260 30 L 400 30" />
+                </svg>
+            </div>
+            {% endif %}
+
+        </section>
+    </main>
+
+    <!-- Script to preserve selected fields after request submission -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Automatically pre-fill the form fields from last submit if they were set
+            const form = document.getElementById('predictionForm');
+            if (form) {
+                const keys = ["age", "sex", "cp", "trestbps", "chol", "fbs", "restecg", "thalach", "exang", "oldpeak", "slope", "ca", "thal"];
+                keys.forEach(key => {
+                    const value = form.getAttribute('data-' + key);
+                    const element = document.getElementById(key);
+                    if (element && value !== null && value !== '') {
+                        element.value = value;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
